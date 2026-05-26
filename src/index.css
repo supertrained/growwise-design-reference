@@ -1,0 +1,470 @@
+/* Outfit font loaded via index.html for better performance */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Enhanced Safe Area Support for Mobile */
+:root {
+  /* Initialize with 48px default for Android button navigation - will be overwritten by MainActivity.java */
+  --safe-area-inset-top: 0px;
+  --safe-area-inset-bottom: 0px;
+  --safe-area-inset-left: 0px;
+  --safe-area-inset-right: 0px;
+  
+  /* Keep env() fallbacks for iOS/web */
+  --safe-area-inset-top-env: env(safe-area-inset-top, 0px);
+  --safe-area-inset-left-env: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right-env: env(safe-area-inset-right, 0px);
+}
+
+/* Desktop doesn't need safe area padding */
+@media (min-width: 768px) {
+  :root {
+    --safe-area-inset-bottom: 0px;
+  }
+}
+
+/* Preload critical images */
+body::before {
+  content: '';
+  position: absolute;
+  left: -9999px;
+  background-image: url('/lovable-uploads/3659acd6-5b3e-47f8-87da-42e526de3eaa.png');
+  background-size: 1px 1px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  /* Comprehensive scrollbar hiding for all browsers */
+  html, body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    /* Proper height management for mobile */
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+    /* Prevent overscroll bounce on mobile */
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+    /* Hide scrollbar globally while maintaining functionality */
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE and Edge */
+  }
+  
+  /* Prevent body from expanding beyond viewport on Android */
+  body {
+    max-height: 100vh;
+    max-height: 100dvh; /* Dynamic viewport height for mobile */
+  }
+  
+  /* Hide scrollbar for webkit browsers (Chrome, Safari) */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+  }
+  
+  /* Apply scrollbar hiding to all scrollable elements */
+  * {
+    scrollbar-width: none !important; /* Firefox */
+    -ms-overflow-style: none !important; /* IE and Edge */
+  }
+  
+  *::-webkit-scrollbar {
+    display: none !important; /* Webkit browsers */
+    width: 0 !important;
+    height: 0 !important;
+  }
+  
+  /* Target specific container elements that might have scrollbars */
+  div::-webkit-scrollbar,
+  main::-webkit-scrollbar,
+  section::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+
+@layer components {
+  /* App-wide subtle gradient background */
+  .bg-app-gradient {
+    background-color: hsl(var(--background));
+    background-image:
+      radial-gradient(ellipse 1400px 600px at 15% -15%, hsl(var(--app-gradient-start) / 0.4), hsl(var(--app-gradient-start) / 0.2) 40%, transparent 75%),
+      linear-gradient(180deg, 
+        hsl(var(--app-gradient-start) / 0.3), 
+        hsl(var(--app-gradient-start) / 0.25) 25%, 
+        hsl(var(--app-gradient-end) / 0.2) 50%, 
+        hsl(var(--app-gradient-end) / 0.35) 75%, 
+        hsl(var(--app-gradient-end) / 0.4)
+      );
+    background-attachment: fixed;
+    background-size: 100% 100%, 100% 100%;
+  }
+
+  /* Enhanced Safe Area Utility Classes with Mobile Fallbacks */
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-top: max(env(safe-area-inset-top), 12px);
+  }
+  
+  .safe-bottom {
+    padding-bottom: var(--safe-area-inset-bottom, 0px);
+  }
+  
+  /* Use injected CSS variable from MainActivity.java, clamped to reasonable max */
+  .safe-bottom-nav {
+    padding-bottom: clamp(8px, calc(var(--safe-area-inset-bottom, 0px) + 8px), 72px);
+  }
+  
+  .safe-left {
+    padding-left: env(safe-area-inset-left, 0px);
+  }
+  
+  .safe-right {
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+  
+  .safe-x {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  /* Mobile-specific header utilities */
+  .header-mobile-safe {
+    padding-top: clamp(32px, env(safe-area-inset-top), 80px);
+    min-height: clamp(80px, calc(env(safe-area-inset-top) + 52px), 104px);
+  }
+  
+  /* Fallback for devices without safe area support */
+  @supports not (padding: env(safe-area-inset-top)) {
+    .safe-top {
+      padding-top: 32px;
+    }
+    .header-mobile-safe {
+      padding-top: 32px;
+      min-height: 84px;
+    }
+  }
+  
+  .safe-y {
+    padding-top: var(--safe-area-inset-top);
+    padding-bottom: var(--safe-area-inset-bottom);
+  }
+  
+  .safe-all {
+    padding-top: var(--safe-area-inset-top);
+    padding-bottom: var(--safe-area-inset-bottom);
+    padding-left: var(--safe-area-inset-left);
+    padding-right: var(--safe-area-inset-right);
+  }
+
+  /* Bottom Navigation Safe Area Support */
+.bottom-nav-container {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+  background: white;
+}
+
+  /* Main content safe area utilities - app navigation + Android system nav */
+  .safe-bottom-content {
+    /* Reduced by 15%: 136px → 116px, 88px → 75px */
+    /* Fallback 0px - MainActivity.java injects actual value for Android */
+    padding-bottom: max(116px, calc(75px + var(--safe-area-inset-bottom, 0px)));
+  }
+
+  .safe-bottom-content-expanded {
+    /* Reduced by 15%: 240px → 204px, 192px → 163px */
+    /* Fallback 0px - MainActivity.java injects actual value for Android */
+    padding-bottom: max(204px, calc(163px + var(--safe-area-inset-bottom, 0px)));
+  }
+
+  /* Ensure root container respects system UI */
+  #root {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 100%;
+    overflow: hidden;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes borderShimmer {
+    0% {
+      border-color: hsl(160, 60%, 60%);
+      box-shadow: 0 0 0 0px rgba(52, 211, 153, 0.2);
+    }
+    50% {
+      border-color: hsl(160, 90%, 85%);
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.4);
+    }
+    100% {
+      border-color: hsl(160, 60%, 60%);
+      box-shadow: 0 0 0 0px rgba(52, 211, 153, 0.2);
+    }
+  }
+
+  /* Enhanced invisible scrollbar utility class */
+  .invisible-scrollbar {
+    /* Firefox */
+    scrollbar-width: none;
+    /* IE and Edge */
+    -ms-overflow-style: none;
+    /* Ensure smooth scrolling */
+    scroll-behavior: smooth;
+  }
+
+  .invisible-scrollbar::-webkit-scrollbar {
+    /* Webkit browsers (Chrome, Safari, Edge) */
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+  }
+
+  /* Legacy scrollbar-hide class for backward compatibility */
+  .scrollbar-hide {
+    /* Firefox */
+    scrollbar-width: none;
+    /* IE and Edge */
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    /* Webkit browsers */
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Enhanced progress indicator animations */
+  @keyframes progress-fill {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes step-bounce {
+    0%, 20%, 53%, 80%, 100% {
+      transform: scale(1);
+    }
+    40%, 43% {
+      transform: scale(1.2);
+    }
+    70% {
+      transform: scale(1.1);
+    }
+    90% {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes check-in {
+    0% {
+      opacity: 0;
+      transform: scale(0) rotate(-45deg);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.2) rotate(-45deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  .animate-step-bounce {
+    animation: step-bounce 0.6s ease-in-out;
+  }
+
+  .animate-check-in {
+    animation: check-in 0.4s ease-out;
+  }
+
+  .animate-pulse-ring {
+    animation: pulse-ring 1s ease-out;
+  }
+
+  /* Respect reduced motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-step-bounce,
+    .animate-check-in,
+    .animate-pulse-ring,
+    .animate-pulse {
+      animation: none;
+    }
+    
+    * {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+
+    .invisible-scrollbar {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Autocomplete dropdown animations */
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .autocomplete-dropdown {
+    animation: slideDown 0.2s ease-out;
+  }
+
+  /* App-wide text scaling classes (excludes navigation) */
+  /* Using zoom for reliable scaling that works with Tailwind's rem-based classes */
+  .text-scale-small {
+    zoom: 0.9;
+  }
+  
+  .text-scale-normal {
+    zoom: 1;
+  }
+  
+  .text-scale-large {
+    zoom: 1.25;
+  }
+
+  /* Legacy Google Maps styles (can be removed after migration) */
+  .pac-container {
+    @apply mt-1 rounded-md shadow-lg border border-gray-200 bg-white !important;
+    z-index: 9999 !important;
+    font-family: inherit !important;
+  }
+
+  .pac-item {
+    @apply px-4 py-3 cursor-pointer border-b border-gray-100 last:border-b-0 !important;
+    font-family: inherit !important;
+  }
+
+  .pac-item:hover {
+    @apply bg-gray-50 !important;
+  }
+
+  .pac-item-selected {
+    @apply bg-blue-50 !important;
+  }
+
+  .pac-icon {
+    @apply hidden !important;
+  }
+
+  .pac-item-query {
+    @apply text-gray-900 font-medium !important;
+    font-family: inherit !important;
+  }
+
+  .pac-matched {
+    @apply font-semibold !important;
+  }
+}
+
+:root {
+  --background: 40 20% 96%; /* Off-White #F7F5F2 */
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --primary: 221.2 83.2% 53.3%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 210 40% 96%;
+  --secondary-foreground: 222.2 84% 4.9%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 84% 4.9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 221.2 83.2% 53.3%;
+  --chart-1: 12 76% 61%;
+  --chart-2: 173 58% 39%;
+  --chart-3: 197 37% 24%;
+  --chart-4: 43 74% 66%;
+  --chart-5: 27 87% 67%;
+  --radius: 0.5rem;
+  /* App gradient tokens */
+  --app-gradient-start: 199 94% 90%;
+  --app-gradient-end: 150 70% 88%;
+  /* Purple pastel tokens */
+  --purple-50: 270 100% 98%;
+  --purple-100: 269 100% 95%;
+  --purple-200: 269 100% 92%;
+  --purple-300: 269 97% 85%;
+  --purple-400: 270 95% 75%;
+  --purple-500: 270 91% 65%;
+  --purple-600: 271 81% 56%;
+  --purple-700: 272 72% 47%;
+  /* Brand colors */
+  --navy: 213 49% 21%; /* Deep Navy #1a2f4f */
+  --coral: 6 100% 69%; /* Coral #ff6f61 */
+}
+
+.dark {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 4.9%;
+  --card-foreground: 210 40% 98%;
+  --popover: 222.2 84% 4.9%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 217.2 91.2% 59.8%;
+  --primary-foreground: 222.2 84% 4.9%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 20.2% 65.1%;
+  --accent: 217.2 32.6% 17.5%;
+  --accent-foreground: 210 40% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 94.1%;
+  --chart-1: 220 70% 50%;
+  --chart-2: 160 60% 45%;
+  --chart-3: 30 80% 55%;
+  --chart-4: 280 65% 60%;
+  --chart-5: 340 75% 55%;
+  --app-gradient-start: 210 30% 14%;
+  --app-gradient-end: 160 30% 12%;
+}

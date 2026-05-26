@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <!-- Emerald circle background -->
+  <circle cx="32" cy="32" r="32" fill="#047857"/>
+  
+  <!-- Leaf icon (from Lucide) -->
+  <g transform="translate(16, 16)">
+    <path 
+      d="M11 20A7 7 0 0 1 9.137 12.876L8.665 12.403a5.5 5.5 0 0 1 0-7.778l.354-.354a5.5 5.5 0 0 1 7.778 0l.473.473A7 7 0 0 1 24 13v8" 
+      stroke="white" 
+      stroke-width="2" 
+      stroke-linecap="round" 
+      stroke-linejoin="round"
+      fill="none"
+    />
+    <path 
+      d="M11 20v-4" 
+      stroke="white" 
+      stroke-width="2" 
+      stroke-linecap="round" 
+      stroke-linejoin="round"
+    />
+    <path 
+      d="m14 17-2 3" 
+      stroke="white" 
+      stroke-width="2" 
+      stroke-linecap="round" 
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
